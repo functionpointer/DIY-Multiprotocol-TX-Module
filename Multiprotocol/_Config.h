@@ -58,7 +58,7 @@
 //Comment to globaly disable the bind feature from a channel.
 #define ENABLE_BIND_CH
 //Set the channel number used for bind. Default is 16.
-#define BIND_CH	16
+#define BIND_CH	8
 
 //Comment to disable the wait for bind feature. If Autobind is enabled in the model config, this feature will not activate
 // the selected protocol unless a bind is requested using bind from channel or the GUI "Bind" button.
@@ -178,10 +178,10 @@
 #define MULTI_CONFIG_INO
 
 //The protocols below need an A7105 to be installed
-#define	AFHDS2A_A7105_INO
-#define	AFHDS2A_RX_A7105_INO
-#define	BUGS_A7105_INO
-#define	FLYSKY_A7105_INO
+//#define	AFHDS2A_A7105_INO
+//#define	AFHDS2A_RX_A7105_INO
+//#define	BUGS_A7105_INO
+//#define	FLYSKY_A7105_INO
 #define	HEIGHT_A7105_INO
 #define	HUBSAN_A7105_INO
 #define	JOYSWAY_A7105_INO
@@ -190,7 +190,7 @@
 #define	WFLY2_A7105_INO
 
 //The protocols below need a CYRF6936 to be installed
-#define	DEVO_CYRF6936_INO
+//#define	DEVO_CYRF6936_INO
 #define	DSM_CYRF6936_INO
 #define	DSM_RX_CYRF6936_INO
 #define	E010R5_CYRF6936_INO
@@ -198,10 +198,10 @@
 #define	E129_CYRF6936_INO
 #define	J6PRO_CYRF6936_INO
 #define	KYOSHO3_CYRF6936_INO
-#define	LOSI_CYRF6936_INO		//Need DSM to be enabled
-#define	MLINK_CYRF6936_INO
+//#define	LOSI_CYRF6936_INO		//Need DSM to be enabled
+//#define	MLINK_CYRF6936_INO
 #define	SCORPIO_CYRF6936_INO
-#define	TRAXXAS_CYRF6936_INO
+//#define	TRAXXAS_CYRF6936_INO
 #define	WFLY_CYRF6936_INO
 #define	WK2x01_CYRF6936_INO
 
@@ -210,19 +210,19 @@
 #define	CORONA_CC2500_INO
 #define	E016HV2_CC2500_INO
 #define	ESKY150V2_CC2500_INO
-#define	FRSKYL_CC2500_INO
-#define	FRSKYD_CC2500_INO
-#define	FRSKYV_CC2500_INO
+//#define	FRSKYL_CC2500_INO
+//#define	FRSKYD_CC2500_INO
+//#define	FRSKYV_CC2500_INO
 #define	FRSKYX_CC2500_INO		//Include FRSKYX2 protocol
 #define	FRSKYA_CC2500_INO		//FrSky ACCESS, needs FRSKYX_CC2500_INO
 #define	FRSKY_RX_CC2500_INO
-#define	FUTABA_CC2500_INO
-#define	HITEC_CC2500_INO
+//#define	FUTABA_CC2500_INO
+//#define	HITEC_CC2500_INO
 #define	HOTT_CC2500_INO
 //#define	IKEAANSLUTA_CC2500_INO  // This is mostly a "for-fun" kind of a thing, not needed for most users
 #define	SCANNER_CC2500_INO
 #define	SKYARTEC_CC2500_INO
-#define	REDPINE_CC2500_INO
+//#define	REDPINE_CC2500_INO
 #define	RLINK_CC2500_INO
 
 //The protocols below need a NRF24L01 to be installed
@@ -286,7 +286,7 @@
 #define	XK2_CCNRF_INO
 
 //The protocols below need a SX1276 to be installed
-#define	FRSKYR9_SX1276_INO
+//#define	FRSKYR9_SX1276_INO
 
 /***************************/
 /*** PROTOCOLS SETTINGS  ***/
@@ -411,13 +411,13 @@
 //It is important for the module to know the endpoints of your radio.
 //Below are some standard transmitters already preconfigured.
 //Uncomment only the one which matches your transmitter.
-#define TX_ER9X			//ER9X/ERSKY9X/OpenTX	( 988<->2012 microseconds)
+//#define TX_ER9X			//ER9X/ERSKY9X/OpenTX	( 988<->2012 microseconds)
 //#define TX_DEVO7		//DEVO					(1120<->1920 microseconds)
 //#define TX_SPEKTRUM	//Spektrum				(1100<->1900 microseconds)
 //#define TX_HISKY		//HISKY					(1120<->1920 microseconds)
 //#define TX_MPX		//Multiplex MC2020		(1250<->1950 microseconds)
 //#define TX_WALKERA	//Walkera PL0811-01H	(1000<->1800 microseconds)
-//#define TX_CUSTOM		//Custom
+#define TX_CUSTOM		//Custom
 
 // The lines below are used to set the end points in microseconds if you have selected TX_CUSTOM.
 // A few things to consider:
@@ -426,8 +426,8 @@
 //  - Centered stick value is usually 1500. It should match the middle between MIN and MAX, ie Center=(MAX+MIN)/2. If your TX is not centered you can adjust the value MIN or MAX.
 //  - 100% is referred as the value when the TX is set to default with no trims
 #if defined(TX_CUSTOM)
-	#define PPM_MAX_100	1900	//	100%
-	#define PPM_MIN_100	1100	//	100%
+	#define PPM_MAX_100	1936	//	100%
+	#define PPM_MIN_100	1098	//	100%
 #endif
 
 /** Number of PPM Channels **/
@@ -458,20 +458,20 @@ const PPM_Parameters PPM_prot[14*NBR_BANKS]=	{
 #if NBR_BANKS > 0
 //******************************       BANK 1       ******************************
 //	Switch	Protocol 		Sub protocol	RX_Num	Power		Auto Bind		Option	Chan Order
-/*	1	*/	{PROTO_FLYSKY,	Flysky		,	0	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },
-/*	2	*/	{PROTO_AFHDS2A,	PWM_IBUS	,	0	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },	// RX number 0
-/*	3	*/	{PROTO_AFHDS2A,	PWM_IBUS	,	1	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },	// RX number 1
-/*	4	*/	{PROTO_AFHDS2A,	PWM_IBUS	,	2	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },	// RX number 2
-/*	5	*/	{PROTO_AFHDS2A,	PWM_IBUS	,	3	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },	// RX number 3
-/*	6	*/	{PROTO_AFHDS2A,	PWM_IBUS	,	2	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },	// RX number 4
-/*	7	*/	{PROTO_AFHDS2A,	PWM_IBUS	,	3	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },	// RX number 5
-/*	8	*/	{PROTO_FUTABA,	NONE		,	0	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },	// option=fine freq tuning
-/*	9	*/	{PROTO_FRSKYV,	NONE		,	0	,	P_HIGH	,	NO_AUTOBIND	,	40	,	0x00000000 },	// option=fine freq tuning
-/*	10	*/	{PROTO_FRSKYD,	NONE		,	0	,	P_HIGH	,	NO_AUTOBIND	,	40	,	0x00000000 },	// option=fine freq tuning
-/*	11	*/	{PROTO_FRSKYX,	CH_16		,	0	,	P_HIGH	,	NO_AUTOBIND	,	40	,	0x00000000 },	// option=fine freq tuning
-/*	12	*/	{PROTO_FRSKYX,	EU_16		,	0	,	P_HIGH	,	NO_AUTOBIND	,	40	,	0x00000000 },	// option=fine freq tuning
-/*	13	*/	{PROTO_DEVO	,	NONE		,	0	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },
-/*	14	*/	{PROTO_WK2x01,	WK2801		,	0	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },
+/*	1	*/	{PROTO_XK     ,	X420   		,	0	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },
+/*	2	*/	{PROTO_H36    ,	NONE	    ,	0	,	P_HIGH	,	AUTOBIND	,	0	,	0x00000000 },	
+/*	3	*/	{PROTO_BAYANG,	BAYANG		,	0	,	P_HIGH	,	AUTOBIND	,	0	,	0x00000000 },	
+/*	4	*/	{PROTO_DSM	,	DSM2_1F		  ,	0	,	P_HIGH	,	NO_AUTOBIND	,	6	,	0x00000000 }, // option = number of channels
+/*	5	*/	{PROTO_DSM	,	DSM2_2F		  ,	0	,	P_HIGH	,	NO_AUTOBIND	,	6	,	0x00000000 }, // option = number of channels
+/*	6	*/	{PROTO_DSM	,	DSMX_1F		  ,	0	,	P_HIGH	,	NO_AUTOBIND	,	6	,	0x00000000 }, // option = number of channels
+/*	7	*/	{PROTO_DSM	,	DSMX_2F		  ,	0	,	P_HIGH	,	NO_AUTOBIND	,	6	,	0x00000000 }, // option = number of channels
+/*	8	*/	{PROTO_HOTT,	HOTT_SYNC	  ,	0	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 }, // option = freq fine tuning
+/*	9	*/	{PROTO_HOTT,	HOTT_NO_SYNC,	0	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 }, // option = freq fine tuning
+/*	10	*/	{PROTO_FRSKYD,	NONE		,	0	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },	// option=fine freq tuning
+/*	11	*/	{PROTO_FRSKYX,	CH_16		,	0	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },	// option=fine freq tuning
+/*	12	*/	{PROTO_FRSKYX,	EU_16		,	0	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },	// option=fine freq tuning
+/*	13	*/	{PROTO_FRSKYX2,	CH_16		,	0	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },	// option=fine freq tuning
+/*	14	*/	{PROTO_FRSKYX2,	EU_16		,	0	,	P_HIGH	,	NO_AUTOBIND	,	0	,	0x00000000 },	// option=fine freq tuning
 #endif
 #if NBR_BANKS > 1
 //******************************       BANK 2       ******************************
