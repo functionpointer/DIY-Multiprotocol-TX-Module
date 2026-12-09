@@ -24,15 +24,15 @@ fi
 
 export GITHUB_WORKSPACE=$(pwd)
 chmod +x ${GITHUB_WORKSPACE}/buildroot/bin/*
-echo "${GITHUB_WORKSPACE}/buildroot/bin" >> $GITHUB_PATH
 
 mkdir ./build
 mkdir ./binaries
 
-source ./buildroot/bin/buildFunctions;  
-          
-# Get the version
+source ./buildroot/bin/buildFunctions;
+
 getMultiVersion
-echo "MULTI_VERSION=$(echo $MULTI_VERSION)" >> $GITHUB_ENV
+echo "building version $MULTI_VERSION"
 
 buildMulti
+
+chmod -x ${GITHUB_WORKSPACE}/buildroot/bin/*
