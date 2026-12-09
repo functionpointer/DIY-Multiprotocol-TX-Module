@@ -40,9 +40,31 @@ buildMulti() {
     git diff Multiprotocol/_Config.h
     echo ::endgroup::
     BUILDCMD="arduino-cli compile -b $BOARD ${GITHUB_WORKSPACE}/Multiprotocol/Multiprotocol.ino --build-path ${GITHUB_WORKSPACE}/build/";
+    # The board package's do_version post-build hook greps
+    # build/preproc/ctags_target_for_gcc_minus_e.cpp to compute the firmware signature flags.
+    # Newer arduino-cli versions no longer write that file into the build path,
+    # so generate it ourselves before the real build.
+    $BUILDCMD --only-compilation-database > /dev/null || return $?
+    makePreprocFile "${GITHUB_WORKSPACE}/build" || return $?
     echo $BUILDCMD;
     $BUILDCMD
     return $?
+}
+
+makePreprocFile() {
+    python3 - "$1" <<'EOF'
+import json, os, subprocess, sys
+build = sys.argv[1]
+out = os.path.join(build, "preproc", "ctags_target_for_gcc_minus_e.cpp")
+os.makedirs(os.path.dirname(out), exist_ok=True)
+for e in json.load(open(os.path.join(build, "compile_commands.json"))):
+    if e["file"].endswith("Multiprotocol.ino.cpp"):
+        args = e["arguments"]
+        args = args[:args.index("-o")]  # drop "-o <object>"
+        args = [a for a in args if a not in ("-c", "-MMD")] + ["-E", "-w", "-o", out]
+        sys.exit(subprocess.call(args, cwd=e["directory"]))
+sys.exit("Multiprotocol.ino.cpp not found in compile_commands.json")
+EOF
 }
 
 buildProtocol() {
